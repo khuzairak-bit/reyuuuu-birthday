@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#30000f">
+<title>A Little Surprise for Reyuuuu ❤️</title>
+<style>
+:root{--bg:#24000d;--bg2:#4a001b;--wine:#790027;--red:#b5123d;--pink:#ffd6e2;--soft:#f8b8cb;--gold:#ffd78a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff4f7;font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at top,#690027 0,#320014 48%,#170009 100%);overflow-x:hidden}
+button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:999px;padding:13px 22px;background:linear-gradient(135deg,#e52b5d,#99002f);color:white;font-weight:bold;box-shadow:0 8px 25px #0005;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.12)}
+button.secondary{background:#5b1630;border:1px solid #e99ab3}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+main{width:min(900px,92vw);margin:auto;padding:28px 0 70px;position:relative;z-index:1}
+.panel{background:#3b071dcc;border:1px solid #d86b8b66;border-radius:26px;padding:clamp(22px,5vw,42px);box-shadow:0 18px 60px #0006;backdrop-filter:blur(8px);margin:22px auto;text-align:center}
+.hidden{display:none!important}
+.eyebrow{color:var(--soft);letter-spacing:.18em;text-transform:uppercase;font:12px Arial,sans-serif}
+h1,h2{font-weight:normal;color:#ffe0e9}
+h1{font-size:clamp(36px,8vw,64px);margin:12px 0}
+h2{font-size:clamp(27px,5vw,40px);margin:8px 0 18px}
+p{line-height:1.7;color:#ffeaf0}
+.small{font:13px Arial,sans-serif;color:#e9b5c5}
+input[type=password],input[type=text]{width:min(320px,100%);padding:14px 16px;border-radius:14px;border:1px solid #d77c98;background:#21000d;color:white;margin:10px 0;text-align:center}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.message{min-height:24px;color:var(--gold);font:14px Arial,sans-serif;margin:10px}
+.heart{position:fixed;bottom:-40px;color:#ff668d;opacity:.55;pointer-events:none;z-index:0;animation:floatUp linear forwards}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.bigheart{font-size:55px;display:inline-block;animation:pulse 1.4s infinite}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.photo{min-height:145px;border:1px dashed #d77c98;border-radius:18px;background:#26000f;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#f6b5c9}
+.photo img{width:100%;height:190px;object-fit:cover;display:block}
+label.upload{display:inline-block;background:#5b1630;border:1px solid #e99ab3;border-radius:999px;padding:10px 16px;margin:5px;font:13px Arial,sans-serif;cursor:pointer}
+label.upload input{display:none}
+.letter{background:#fff0f4;color:#5b1029;border-radius:18px;padding:24px;text-align:left;line-height:1.8;white-space:pre-wrap}
+.letter strong{color:#a00038}
+.game-heart{font-size:36px;background:#5a102b;border:1px solid #d66b8d;border-radius:16px;width:72px;height:72px;padding:0}
+.game-grid{display:grid;grid-template-columns:repeat(3,72px);gap:10px;justify-content:center;margin:20px auto}
+footer{text-align:center;color:#d99aaf;font:12px Arial,sans-serif;margin-top:32px}
+#musicStatus{font:12px Arial,sans-serif;color:#e9b5c5;margin-top:8px}
+.confetti{position:fixed;top:-15px;width:9px;height:14px;z-index:5;animation:fall 3.5s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.8}}
+</style>
+</head>
+<body>
+<main>
+  <section id="lock" class="panel">
+    <div class="eyebrow">A tiny surprise made just for you</div>
+    <div class="bigheart">♥</div>
+    <h1>Hey, Reyuuuu</h1>
+    <p>Some surprises are meant for one special person.<br>Enter the secret code to come inside…</p>
+    <input id="passcode" type="password" inputmode="numeric" placeholder="Your secret passcode" aria-label="Secret passcode">
+    <div><button id="unlock">Unlock my surprise ♥</button></div>
+    <div id="lockMessage" class="message" aria-live="polite"></div>
+    <div class="small">A little page filled with love, memories and birthday magic.</div>
+  </section>
+
+  <section id="welcome" class="panel hidden">
+    <div class="eyebrow">You made it!</div>
+    <div class="bigheart">❤️</div>
+    <h1>Happy Birthday, Reyuuuu!</h1>
+    <p>Today is all about you. But first, I have one very important question…</p>
+    <h2>Are you ready for your surprise?</h2>
+    <div class="actions">
+      <button id="yesBtn">YES, SHOW ME! ❤️</button>
+      <button id="noBtn" class="secondary">NO 🙈</button>
+    </div>
+    <div id="answerMessage" class="message" aria-live="polite"></div>
+  </section>
+
+  <div id="surprises" class="hidden">
+    <section class="panel">
+      <div class="eyebrow">A little collection of moments</div>
+      <h2>Our little memory gallery 📸</h2>
+      <p>Add your favourite photos below. They preview on this device; add the image files to the website folder too if you want them to appear for everyone online.</p>
+      <div class="gallery" id="gallery">
+        <div class="photo">Your first memory ✨</div>
+        <div class="photo">A favourite moment 💗</div>
+        <div class="photo">One more for the album 🌹</div>
+      </div>
+      <label class="upload">＋ Add photos<input id="photoUpload" type="file" accept="image/*" multiple></label>
+      <p class="small">For publishing: put photos in an <b>images</b> folder and update the image paths in the code, or use the upload preview just for your own testing.</p>
+    </section>
+
+    <section class="panel">
+      <div class="eyebrow">A few words from me</div>
+      <h2>A little birthday letter 💌</h2>
+      <div class="letter">Dear <strong>Reyuuuu</strong>,
+
+Happy Birthday! ❤️
+
+I hope your day is full of laughter, lovely surprises and all the little things that make you happy. Thank you for being someone worth celebrating.
+
+May this new year bring you beautiful memories, exciting adventures and countless reasons to smile. You deserve so much happiness.
+
+Keep being wonderfully you.
+
+<strong>With lots of love,
+Your favourite human ♥</strong></div>
+    </section>
+
+    <section class="panel">
+      <div class="eyebrow">A tiny challenge</div>
+      <h2>Find the hidden heart 💘</h2>
+      <p>One of these boxes is hiding a heart. Tap a box to find it!</p>
+      <div class="game-grid" id="gameGrid"></div>
+      <div id="gameMessage" class="message" aria-live="polite">Choose a box!</div>
+      <button id="resetGame" class="secondary">Try again</button>
+    </section>
+
+    <section class="panel">
+      <div class="eyebrow">Set the mood</div>
+      <h2>A song for your day 🎶</h2>
+      <p>Choose an audio file from your device to play a song. Make sure you have permission to use and share it.</p>
+      <label class="upload">＋ Choose music<input id="musicUpload" type="file" accept="audio/*"></label>
+      <div class="actions">
+        <button id="playMusic">Play music ▶</button>
+        <button id="pauseMusic" class="secondary">PauseⅡ</button>
+      </div>
+      <div id="musicStatus">No song selected yet.</div>
+      <audio id="audio" controls class="hidden" style="width:100%;margin-top:14px"></audio>
+    </section>
+
+    <section class="panel">
+      <div class="eyebrow">The final little surprise</div>
+      <h2>One last thing… 🎁</h2>
+      <p>Tap below when you're ready for your birthday wish.</p>
+      <button id="finalBtn">Open your final surprise ✨</button>
+      <div id="finalMessage" class="hidden">
+        <div class="bigheart">💖</div>
+        <h1>Make a wish, Reyuuuu!</h1>
+        <p>May your days be bright, your heart be light, and your year be filled with wonderful things. Happy Birthday! 🎂</p>
+      </div>
+    </section>
+  </div>
+  <footer>Made with ❤️ especially for Reyuuuu</footer>
+</main>
+<script>
+const SECRET_CODE = "2922";
+const $ = id => document.getElementById(id);
+function show(id){$(id).classList.remove('hidden')}
+function hide(id){$(id).classList.add('hidden')}
+$('unlock').addEventListener('click',()=>{
+  if($('passcode').value===SECRET_CODE){hide('lock');show('welcome');floatHearts(16)}
+  else $('lockMessage').textContent='Hmm, that code did not work. Try again 💗';
+});
+$('passcode').addEventListener('keydown',e=>{if(e.key==='Enter')$('unlock').click()});
+$('yesBtn').addEventListener('click',()=>{hide('welcome');show('surprises');floatHearts(30);confetti()});
+$('noBtn').addEventListener('click',()=>{$('answerMessage').textContent='Are you sure? There are hearts and surprises waiting! 🙈';$('noBtn').textContent='Okay… YES ❤️';$('noBtn').onclick=()=> $('yesBtn').click()});
+function floatHearts(n=8){for(let i=0;i<n;i++){let h=document.createElement('div');h.className='heart';h.textContent=['♥','❤','♡'][Math.floor(Math.random()*3)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(16+Math.random()*26)+'px';h.style.animationDuration=(5+Math.random()*5)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),10500)}}
+setInterval(()=>floatHearts(2),1700);
+function confetti(){for(let i=0;i<65;i++){let c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#ff5b86','#ffd78a','#fff0f4','#b5123d'][i%4];c.style.animationDelay=Math.random()*1.2+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),5000)}}
+const grid=$('gameGrid');let winner=0,won=false;
+function setupGame(){grid.innerHTML='';winner=Math.floor(Math.random()*9);won=false;$('gameMessage').textContent='Choose a box!';for(let i=0;i<9;i++){let b=document.createElement('button');b.className='game-heart';b.textContent='?';b.setAttribute('aria-label','Mystery box '+(i+1));b.onclick=()=>{if(won)return;if(i===winner){b.textContent='❤️';$('gameMessage').textContent='You found it! Sending you a big birthday hug! 💗';won=true;floatHearts(18);confetti()}else{b.textContent='♡';$('gameMessage').textContent='Not this one! Try another box.';b.disabled=true}};grid.appendChild(b)}}
+setupGame();$('resetGame').onclick=setupGame;
+$('photoUpload').addEventListener('change',e=>{const files=[...e.target.files];if(!files.length)return;const g=$('gallery');g.innerHTML='';files.forEach(file=>{const url=URL.createObjectURL(file);const wrap=document.createElement('div');wrap.className='photo';const img=document.createElement('img');img.src=url;img.alt='Birthday memory';wrap.appendChild(img);g.appendChild(wrap)})});
+const audio=$('audio');
+$('musicUpload').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;audio.src=URL.createObjectURL(file);audio.classList.remove('hidden');$('musicStatus').textContent='Selected: '+file.name});
+$('playMusic').onclick=()=>{if(!audio.src){$('musicStatus').textContent='Choose a music file first.';return}audio.play().catch(()=>$('musicStatus').textContent='Tap the audio player to start playback.')};
+$('pauseMusic').onclick=()=>audio.pause();
+$('finalBtn').onclick=()=>{show('finalMessage');$('finalBtn').disabled=true;$('finalBtn').textContent='Surprise opened ❤️';confetti();floatHearts(30)};
+</script>
+</body>
+</html>
